@@ -6,5 +6,7 @@
 - [x] Store contact-form messages in the database.
 - [ ] Add the PDF CV — awaiting upload.
 - [x] Add the LinkedIn profile link.
+- [x] Add the Instagram profile link.
+- [x] Add the WhatsApp link.
 - [ ] Add phone and location — awaiting owner details.
 - [ ] Turn on owner email notifications — needs a verified email domain.

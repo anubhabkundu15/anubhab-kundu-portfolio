@@ -1,8 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Linkedin, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { contact } from "@/lib/portfolio";
+import { socialLinks } from "@/components/portfolio/social";
 
 const links = [
   { to: "/", label: "Home" },
@@ -36,17 +37,20 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        {contact.linkedin && (
-          <a
-            className="header-social"
-            href={contact.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Anubhab Kundu on LinkedIn"
-          >
-            <Linkedin size={18} />
-          </a>
-        )}
+        <div className="header-socials">
+          {socialLinks.map(({ key, label, href, Icon }) => (
+            <a
+              key={key}
+              className="header-social"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Anubhab Kundu on ${label}`}
+            >
+              <Icon size={18} />
+            </a>
+          ))}
+        </div>
         <Button asChild variant="outline" className="header-contact">
           <Link to="/contact">
             Let’s connect <ArrowUpRight />
@@ -90,16 +94,17 @@ export function Footer() {
         <a className="footer-email" href={`mailto:${contact.email}`}>
           {contact.email}
         </a>
-        {contact.linkedin && (
+        {socialLinks.map(({ key, label, href, Icon }) => (
           <a
+            key={key}
             className="footer-email"
-            href={contact.linkedin}
+            href={href}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Linkedin size={11} /> LinkedIn
+            <Icon size={11} /> {label}
           </a>
-        )}
+        ))}
       </div>
       <span>© {new Date().getFullYear()} Anubhab Kundu</span>
     </footer>

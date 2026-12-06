@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CvButton, PageIntro } from "@/components/portfolio/content";
 import { contact, pageHead } from "@/lib/portfolio";
+import { handleFromUrl, whatsappDisplay } from "@/components/portfolio/social";
 export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead(
@@ -89,6 +90,36 @@ function Contact() {
               </a>
             </p>
           </div>
+          {contact.instagram && (
+            <div className="contact-detail">
+              <label>Instagram</label>
+              <p>
+                <a
+                  className="text-link"
+                  href={contact.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  @{handleFromUrl(contact.instagram)} <ArrowUpRight size={14} />
+                </a>
+              </p>
+            </div>
+          )}
+          {contact.whatsapp && (
+            <div className="contact-detail">
+              <label>WhatsApp</label>
+              <p>
+                <a
+                  className="text-link"
+                  href={contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {whatsappDisplay(contact.whatsapp)} <ArrowUpRight size={14} />
+                </a>
+              </p>
+            </div>
+          )}
           <div className="contact-detail">
             <label>Phone</label>
             <p>{contact.phone ?? "Phone number to be added"}</p>

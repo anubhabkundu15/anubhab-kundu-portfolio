@@ -719,6 +719,11 @@ textarea {
   align-items: center;
   gap: 18px;
 }
+.header-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
 .header-social {
   display: inline-flex;
   align-items: center;
