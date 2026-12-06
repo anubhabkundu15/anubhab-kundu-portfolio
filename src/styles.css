@@ -701,6 +701,16 @@ textarea {
   font-size: 9px;
   color: var(--muted-foreground);
 }
+.footer-email {
+  font-size: 9px;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+}
+.footer-email:hover {
+  color: var(--foreground);
+}
 .footer-name {
   font-size: 13px;
   font-weight: 600;

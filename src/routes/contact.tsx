@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CvButton, PageIntro } from "@/components/portfolio/content";
-import { pageHead } from "@/lib/portfolio";
+import { contact, pageHead } from "@/lib/portfolio";
 export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead(
@@ -14,10 +14,50 @@ export const Route = createFileRoute("/contact")({
 });
 function Contact() {
   const [status, setStatus] = useState("");
-  function submit(e: FormEvent<HTMLFormElement>) {
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("Message not sent. The contact email is being added; please check back soon.");
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setSending(true);
+    setStatus("");
+    setSent(false);
+
+    const payload = {
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      organization: String(data.get("organization") ?? ""),
+      message: String(data.get("message") ?? ""),
+      website: String(data.get("website") ?? ""),
+    };
+
+    try {
+      const response = await fetch("/api/public/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = (await response.json().catch(() => ({}))) as { error?: unknown };
+      if (!response.ok) {
+        setStatus(
+          typeof body.error === "string"
+            ? body.error
+            : "Your message could not be sent. Please try again.",
+        );
+        return;
+      }
+      setSent(true);
+      setStatus("Thanks — your message has been received.");
+      form.reset();
+    } catch {
+      setStatus("Your message could not be sent. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
+
   return (
     <>
       <PageIntro
@@ -30,19 +70,23 @@ function Contact() {
           <div className="section-kicker">Contact details</div>
           <div className="contact-detail">
             <label>Email</label>
-            <p>Professional email to be added</p>
+            <p>
+              <a className="text-link" href={`mailto:${contact.email}`}>
+                {contact.email} <ArrowUpRight size={14} />
+              </a>
+            </p>
           </div>
           <div className="contact-detail">
             <label>LinkedIn</label>
-            <p>Profile link to be added</p>
+            <p>{contact.linkedin ?? "Profile link to be added"}</p>
           </div>
           <div className="contact-detail">
             <label>Phone</label>
-            <p>Phone number to be added</p>
+            <p>{contact.phone ?? "Phone number to be added"}</p>
           </div>
           <div className="contact-detail">
             <label>Location</label>
-            <p>City and state to be added</p>
+            <p>{contact.location ?? "City and state to be added"}</p>
           </div>
           <div className="mt-8">
             <CvButton />
@@ -93,14 +137,29 @@ function Contact() {
               placeholder="I’d love to hear about the opportunity you have in mind."
             />
           </div>
-          <Button type="submit" className="justify-between h-12">
-            Send message <ArrowUpRight />
+          <div aria-hidden="true" style={honeypotStyle}>
+            <label htmlFor="website">Website</label>
+            <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
+          <Button type="submit" className="justify-between h-12" disabled={sending}>
+            {sending ? "Sending…" : "Send message"} <ArrowUpRight />
           </Button>
           <p className="form-status" role="status">
-            {status || "Message delivery will be available once the contact email is confirmed."}
+            {status ||
+              (sent
+                ? "Prefer email? Write to " + contact.email + "."
+                : "Your message is saved and shown to Anubhab in the site’s database.")}
           </p>
         </form>
       </section>
     </>
   );
 }
+const honeypotStyle = {
+  position: "absolute",
+  left: "-9999px",
+  top: 0,
+  width: 1,
+  height: 1,
+  overflow: "hidden",
+} as const;

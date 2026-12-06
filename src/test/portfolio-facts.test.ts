@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { education, experience } from "@/lib/portfolio";
+import { contact, education, experience } from "@/lib/portfolio";
 
 describe("Portfolio qualifications and experience", () => {
   it("keeps the MBA qualification expected for 2026–2028", () => {
@@ -26,5 +26,8 @@ describe("Portfolio qualifications and experience", () => {
     expect(experience.find((item) => item.place.includes("Krishi Vigyan Kendra"))?.date).toBe(
       "5-week live project",
     );
+  });
+  it("publishes the email address the owner gave for recruiter contact", () => {
+    expect(contact.email).toBe("anubhabkundu47@gmail.com");
   });
 });

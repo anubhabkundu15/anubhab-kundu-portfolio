@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { contact } from "@/lib/portfolio";
 
 const links = [
   { to: "/", label: "Home" },
@@ -74,6 +75,9 @@ export function Footer() {
         <span className="accent-dot" />
       </Link>
       <p>Learning with purpose. Leading with potential.</p>
+      <a className="footer-email" href={`mailto:${contact.email}`}>
+        {contact.email}
+      </a>
       <span>© {new Date().getFullYear()} Anubhab Kundu</span>
     </footer>
   );

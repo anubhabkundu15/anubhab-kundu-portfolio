@@ -120,6 +120,12 @@ export const skills = [
     ],
   },
 ];
+export const contact = {
+  email: "anubhabkundu47@gmail.com",
+  linkedin: null as string | null,
+  phone: null as string | null,
+  location: null as string | null,
+};
 export function pageHead(title: string, description: string) {
   return {
     meta: [
