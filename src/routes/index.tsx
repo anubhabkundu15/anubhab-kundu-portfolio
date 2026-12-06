@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ConnectBand, CvButton, ProjectCards } from "@/components/portfolio/content";
 import { pageHead } from "@/lib/portfolio";
+import portrait from "@/assets/anubhab_portrait.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
@@ -76,9 +77,9 @@ function Index() {
                 <span className="accent-period" />
               </span>
             </h1>
-            <div className="hero-monogram" aria-hidden="true">
-              ak
-            </div>
+            <figure className="hero-portrait">
+              <img src={portrait.url} alt="Portrait of Anubhab Kundu" width={1168} height={1346} />
+            </figure>
             <div className="hero-stamp" aria-hidden="true">
               People.
               <br />
