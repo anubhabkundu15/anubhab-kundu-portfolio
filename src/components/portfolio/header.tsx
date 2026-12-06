@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { contact } from "@/lib/portfolio";
@@ -15,6 +15,35 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const hash = useRouterState({ select: (s) => s.location.hash });
+  const [visibleSection, setVisibleSection] = useState("home");
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let frame = 0;
+    const updateSection = () => {
+      frame = 0;
+      const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 96;
+      let current: string = "home";
+      for (const link of links) {
+        const section = document.getElementById(link.hash);
+        if (section && section.getBoundingClientRect().top <= headerBottom + 40) {
+          current = link.hash;
+        }
+      }
+      setVisibleSection(current);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateSection);
+    };
+    updateSection();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.cancelAnimationFrame(frame);
+    };
+  }, [pathname, hash]);
   return (
     <header className="site-header">
       <div className="page-container header-inner">
@@ -34,7 +63,9 @@ export function Header() {
               to="/"
               hash={l.hash}
               activeOptions={{ exact: true, includeHash: true }}
-              className={pathname === "/" && (hash || "home") === l.hash ? "nav-link active" : "nav-link"}
+              activeProps={{ className: "", "aria-current": visibleSection === l.hash ? "location" : false }}
+              aria-current={pathname === "/" && visibleSection === l.hash ? "location" : undefined}
+              className={pathname === "/" && visibleSection === l.hash ? "nav-link active" : "nav-link"}
             >
               {l.label}
             </Link>
