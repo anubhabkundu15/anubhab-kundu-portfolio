@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep shared navigation and footer in the root shell, with separate content routes for profile, experience, projects, and contact so every page is shareable.
+- Store portfolio facts and project records in the browser-safe portfolio module so project listings and detail pages stay consistent.
+- Do not simulate message delivery or CV availability; activate those controls only when the owner's destination and document are supplied.
