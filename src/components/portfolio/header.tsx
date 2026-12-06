@@ -4,6 +4,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { contact } from "@/lib/portfolio";
 import { socialLinks } from "@/components/portfolio/social";
+import { ThemeToggle } from "@/components/portfolio/theme-toggle";
 
 const links = [
   { hash: "home", label: "Home" },
@@ -84,6 +85,7 @@ export function Header() {
               <Icon size={18} />
             </a>
           ))}
+          <ThemeToggle />
         </div>
         <Button asChild variant="outline" className="header-contact">
           <Link to="/contact">

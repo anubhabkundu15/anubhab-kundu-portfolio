@@ -73,6 +73,7 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.5rem;
   --background: oklch(0.985 0.002 110);
   --foreground: oklch(0.22 0.006 110);
@@ -110,38 +111,38 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: oklch(0.17 0.006 110);
+  --foreground: oklch(0.95 0.004 110);
+  --card: oklch(0.21 0.007 110);
+  --card-foreground: oklch(0.95 0.004 110);
+  --popover: oklch(0.21 0.007 110);
+  --popover-foreground: oklch(0.95 0.004 110);
+  --primary: oklch(0.94 0.004 110);
+  --primary-foreground: oklch(0.19 0.006 110);
+  --secondary: oklch(0.24 0.008 110);
+  --secondary-foreground: oklch(0.93 0.004 110);
+  --muted: oklch(0.22 0.007 110);
+  --muted-foreground: oklch(0.74 0.012 110);
+  --accent: oklch(0.86 0.17 121);
+  --accent-foreground: oklch(0.2 0.02 121);
+  --destructive: oklch(0.66 0.19 25);
+  --destructive-foreground: oklch(0.97 0.005 110);
+  --border: oklch(0.36 0.008 110);
+  --input: oklch(0.42 0.01 110);
+  --ring: oklch(0.8 0.16 121);
+  --chart-1: oklch(0.8 0.16 121);
+  --chart-2: oklch(0.7 0.12 184);
+  --chart-3: oklch(0.75 0.14 70);
+  --chart-4: oklch(0.72 0.19 303);
+  --chart-5: oklch(0.68 0.19 16);
+  --sidebar: oklch(0.21 0.007 110);
+  --sidebar-foreground: oklch(0.95 0.004 110);
+  --sidebar-primary: oklch(0.94 0.004 110);
+  --sidebar-primary-foreground: oklch(0.19 0.006 110);
+  --sidebar-accent: oklch(0.24 0.008 110);
+  --sidebar-accent-foreground: oklch(0.93 0.004 110);
+  --sidebar-border: oklch(0.32 0.008 110);
+  --sidebar-ring: oklch(0.8 0.16 121);
 }
 
 @layer base {
@@ -161,17 +162,27 @@
   --color-hero: var(--hero);
   --color-hero-foreground: var(--hero-foreground);
   --color-quiet: var(--quiet);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-panel-accent: var(--panel-accent);
 }
 :root {
   --hero: oklch(0.955 0.004 110);
   --hero-foreground: oklch(0.22 0.006 110);
   --quiet: oklch(0.83 0.006 110);
+  --panel: oklch(0.22 0.006 110);
+  --panel-foreground: oklch(0.985 0.002 110);
+  --panel-accent: oklch(0.9 0.16 121);
   --shadow-soft: 0 12px 35px oklch(0.22 0.006 110 / 6%);
 }
 .dark {
-  --hero: oklch(0.24 0.006 110);
-  --hero-foreground: oklch(0.98 0.002 110);
-  --quiet: oklch(0.45 0.006 110);
+  --hero: oklch(0.21 0.007 110);
+  --hero-foreground: oklch(0.96 0.004 110);
+  --quiet: oklch(0.33 0.008 110);
+  --panel: oklch(0.245 0.008 110);
+  --panel-foreground: oklch(0.96 0.004 110);
+  --panel-accent: oklch(0.86 0.17 121);
+  --shadow-soft: 0 12px 35px oklch(0 0 0 / 45%);
 }
 html {
   scroll-behavior: smooth;
@@ -586,8 +597,8 @@ textarea {
   width: 39px;
   height: 39px;
   border-radius: 50%;
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--panel-foreground);
+  color: var(--panel);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -621,14 +632,14 @@ textarea {
   flex-direction: column;
   justify-content: center;
   padding: 36px;
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--panel);
+  color: var(--panel-foreground);
 }
 .finance-art span {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: var(--accent);
+  color: var(--panel-accent);
 }
 .finance-art strong {
   font-size: 32px;
@@ -636,7 +647,7 @@ textarea {
   margin-block: 20px;
 }
 .finance-art svg {
-  color: var(--accent);
+  color: var(--panel-accent);
   width: 60px;
   height: 60px;
 }
@@ -667,8 +678,8 @@ textarea {
   color: var(--muted-foreground);
 }
 .connect-band {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--panel);
+  color: var(--panel-foreground);
   padding-block: 60px;
 }
 .connect-inner {
@@ -678,11 +689,11 @@ textarea {
   gap: 30px;
 }
 .connect-band .section-kicker {
-  color: var(--primary-foreground);
-  opacity: 0.7;
+  color: var(--panel-foreground);
+  opacity: 0.82;
 }
 .connect-band .section-kicker::before {
-  background: var(--accent);
+  background: var(--panel-accent);
 }
 .connect-band h2 {
   font-size: 43px;
@@ -691,7 +702,7 @@ textarea {
 }
 .connect-band p {
   font-size: 12px;
-  opacity: 0.65;
+  opacity: 0.78;
   margin-top: 15px;
   max-width: 490px;
   line-height: 1.8;
@@ -1209,4 +1220,41 @@ textarea {
     width: 150px;
     margin-top: 22px;
   }
+}
+
+/* ---- theme switch ---- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted-foreground);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--foreground);
+}
+.theme-icon-sun {
+  display: none;
+}
+.dark .theme-icon-sun {
+  display: block;
+}
+.dark .theme-icon-moon {
+  display: none;
+}
+body,
+.site-header,
+.home-hero,
+.project-section,
+.connect-band,
+.site-footer,
+.contact-form input,
+.contact-form textarea,
+.skill-tags span,
+.project-arrow,
+.header-social,
+.theme-toggle {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
 }

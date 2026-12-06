@@ -9,5 +9,6 @@
 - [x] Add the LinkedIn profile link.
 - [x] Add the Instagram profile link.
 - [x] Add the WhatsApp link.
+- [x] Add a dark/light mode switch that remembers the choice.
 - [ ] Add phone and location — awaiting owner details.
 - [ ] Turn on owner email notifications — needs a verified email domain.
