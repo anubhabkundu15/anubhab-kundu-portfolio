@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Portfolio architecture
-- Keep shared navigation and footer in the root shell, with separate content routes for profile, experience, projects, and contact so every page is shareable.
+- Keep shared navigation and footer in the root shell; home, about, experience, and project listings belong on the index with section links, while contact and project details remain separate to support the owner's single-page portfolio.
 - Store portfolio facts and project records in the browser-safe portfolio module so project listings and detail pages stay consistent.
 - Do not simulate message delivery or CV availability; activate those controls only when the owner's destination and document are supplied.

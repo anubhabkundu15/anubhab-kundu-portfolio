@@ -12,8 +12,8 @@ import {
   ScanLine,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ConnectBand, CvButton, ProjectCards } from "@/components/portfolio/content";
-import { pageHead } from "@/lib/portfolio";
+import { ConnectBand, CvButton, ProjectCards, Timeline } from "@/components/portfolio/content";
+import { education, experience, pageHead, skills } from "@/lib/portfolio";
 import portrait from "@/assets/anubhab_portrait.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -58,7 +58,7 @@ function Index() {
   ];
   return (
     <>
-      <section className="home-hero">
+      <section id="home" className="home-hero">
         <div className="page-container hero-inner reveal">
           <div className="hero-topline">
             <span>Purpose-driven. People-focused.</span>
@@ -106,7 +106,7 @@ function Index() {
               </p>
               <div className="hero-actions">
                 <Button asChild>
-                  <Link to="/projects">
+                  <Link to="/" hash="projects">
                     View my work <ArrowUpRight />
                   </Link>
                 </Button>
@@ -121,9 +121,9 @@ function Index() {
           </div>
           <div className="hero-footer">
             <span>MBA · Lovely Professional University · 2026–2028</span>
-            <a href="#introduction">
+            <Link to="/" hash="about">
               A little more about me <ArrowDown size={13} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -140,7 +140,7 @@ function Index() {
           <span className="company-name">FedEx</span>
         </div>
       </section>
-      <section id="introduction" className="section page-container about-preview">
+      <section id="about" className="section page-container about-preview">
         <div>
           <div className="section-kicker">A little about me</div>
           <h2 className="section-heading">
@@ -160,9 +160,16 @@ function Index() {
             listen, collaborate and find practical solutions. Now, I’m building the management
             perspective to create impact at a larger scale.
           </p>
-          <Link className="text-link" to="/about">
-            Get to know me <ArrowUpRight size={16} />
-          </Link>
+          <p>
+            My journey from agriculture to management has taught me to look closely, ask better
+            questions and understand the people behind every process. I’m developing my strengths
+            in communication, negotiation, team management and leadership, while applying critical
+            thinking and analytical problem-solving to real-world challenges.
+          </p>
+          <p>
+            My direction is clear: contribute to efficient business operations and resilient supply
+            chain systems, while continuing to learn from experienced teams.
+          </p>
           <div className="stat-line">
             <div>
               <strong>MBA</strong>
@@ -179,7 +186,38 @@ function Index() {
           </div>
         </div>
       </section>
-      <section className="section project-section">
+      <section className="section bg-muted">
+        <div className="page-container">
+          <div className="section-kicker">Education</div>
+          <h2 className="section-heading mb-10">A foundation to build on.</h2>
+          <Timeline items={education} />
+        </div>
+      </section>
+      <section className="section page-container">
+        <div className="section-kicker">Skills & strengths</div>
+        <h2 className="section-heading">People. Processes. Perspective.</h2>
+        <div className="skill-grid">
+          {skills.map((skill) => (
+            <div className="skill-group" key={skill.title}>
+              <h3>{skill.title}</h3>
+              <div className="skill-tags">
+                {skill.items.map((item) => <span key={item}>{item}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section id="experience" className="section bg-muted">
+        <div className="page-container">
+          <div className="section-kicker">Experience & internships</div>
+          <div className="section-heading-row">
+            <h2 className="section-heading">Learning beyond<br />the classroom.</h2>
+            <p>From factory processes to conversations in the field, practical experiences have shaped how I think about people, coordination and operations.</p>
+          </div>
+          <Timeline items={experience} />
+        </div>
+      </section>
+      <section id="projects" className="section project-section">
         <div className="page-container">
           <div className="section-kicker">Selected work</div>
           <div className="section-heading-row">
@@ -188,11 +226,9 @@ function Index() {
               <br />
               <span className="quiet">Thinking beyond the obvious.</span>
             </h2>
-            <Link className="text-link" to="/projects">
-              Explore all projects <ArrowUpRight size={16} />
-            </Link>
+            <p>Academic research and live projects connecting classroom learning with operations, finance and community challenges.</p>
           </div>
-          <ProjectCards limit={2} />
+          <ProjectCards />
         </div>
       </section>
       <section className="section page-container">

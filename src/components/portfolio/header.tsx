@@ -6,14 +6,15 @@ import { contact } from "@/lib/portfolio";
 import { socialLinks } from "@/components/portfolio/social";
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/experience", label: "Experience" },
-  { to: "/projects", label: "Projects" },
+  { hash: "home", label: "Home" },
+  { hash: "about", label: "About" },
+  { hash: "experience", label: "Experience" },
+  { hash: "projects", label: "Projects" },
 ] as const;
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const hash = useRouterState({ select: (s) => s.location.hash });
   return (
     <header className="site-header">
       <div className="page-container header-inner">
@@ -29,9 +30,11 @@ export function Header() {
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((l) => (
             <Link
-              key={l.to}
-              to={l.to}
-              className={pathname === l.to ? "nav-link active" : "nav-link"}
+              key={l.hash}
+              to="/"
+              hash={l.hash}
+              activeOptions={{ exact: true, includeHash: true }}
+              className={pathname === "/" && (hash || "home") === l.hash ? "nav-link active" : "nav-link"}
             >
               {l.label}
             </Link>
@@ -70,7 +73,7 @@ export function Header() {
       {open && (
         <nav className="mobile-nav" aria-label="Mobile navigation">
           {links.map((l) => (
-            <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>
+            <Link key={l.hash} to="/" hash={l.hash} onClick={() => setOpen(false)}>
               {l.label}
             </Link>
           ))}

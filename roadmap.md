@@ -1,4 +1,5 @@
 # Portfolio roadmap
+- [x] Combine home, about, experience, and projects into one scrolling page with section navigation.
 - [x] Build the home, about, experience, projects, and contact pages.
 - [x] Verify navigation, project details, form validation, and mobile layout.
 - [x] Add the owner's portrait.

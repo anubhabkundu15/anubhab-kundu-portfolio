@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ConnectBand, PageIntro, ProjectCards } from "@/components/portfolio/content";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { pageHead } from "@/lib/portfolio";
 export const Route = createFileRoute("/projects/")({
   head: () =>
@@ -10,17 +9,5 @@ export const Route = createFileRoute("/projects/")({
   component: Projects,
 });
 function Projects() {
-  return (
-    <>
-      <PageIntro
-        kicker="Selected work"
-        title="Real questions. Practical perspectives."
-        description="Academic research and live projects connecting classroom learning with operations, finance and community challenges."
-      />
-      <section className="section page-container">
-        <ProjectCards />
-      </section>
-      <ConnectBand />
-    </>
-  );
+  return <Navigate to="/" hash="projects" replace />;
 }

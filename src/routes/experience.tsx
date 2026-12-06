@@ -1,6 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ConnectBand, PageIntro, Timeline } from "@/components/portfolio/content";
-import { experience, pageHead } from "@/lib/portfolio";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
+import { pageHead } from "@/lib/portfolio";
 export const Route = createFileRoute("/experience")({
   head: () =>
     pageHead(
@@ -10,17 +9,5 @@ export const Route = createFileRoute("/experience")({
   component: Experience,
 });
 function Experience() {
-  return (
-    <>
-      <PageIntro
-        kicker="Experience & internships"
-        title="Learning beyond the classroom."
-        description="From factory processes to conversations in the field, practical experiences have shaped how I think about people, coordination and operations."
-      />
-      <section className="section page-container">
-        <Timeline items={experience} />
-      </section>
-      <ConnectBand />
-    </>
-  );
+  return <Navigate to="/" hash="experience" replace />;
 }

@@ -54,7 +54,7 @@ function Project() {
                 <li key={f}>{f}</li>
               ))}
             </ul>
-            <Link className="text-link mt-8" to="/projects">
+            <Link className="text-link mt-8" to="/" hash="projects">
               <ArrowLeft size={16} /> All projects
             </Link>
           </div>
