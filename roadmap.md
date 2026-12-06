@@ -5,6 +5,6 @@
 - [x] Add the professional email address and make it clickable.
 - [x] Store contact-form messages in the database.
 - [ ] Add the PDF CV — awaiting upload.
-- [ ] Add the LinkedIn profile link — awaiting owner details.
+- [x] Add the LinkedIn profile link.
 - [ ] Add phone and location — awaiting owner details.
 - [ ] Turn on owner email notifications — needs a verified email domain.

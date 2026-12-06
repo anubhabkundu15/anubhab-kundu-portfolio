@@ -78,7 +78,16 @@ function Contact() {
           </div>
           <div className="contact-detail">
             <label>LinkedIn</label>
-            <p>{contact.linkedin ?? "Profile link to be added"}</p>
+            <p>
+              <a
+                className="text-link"
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                /in/anubhab-kundu-ak47 <ArrowUpRight size={14} />
+              </a>
+            </p>
           </div>
           <div className="contact-detail">
             <label>Phone</label>

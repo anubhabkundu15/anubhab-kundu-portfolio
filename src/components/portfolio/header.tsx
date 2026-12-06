@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Linkedin, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { contact } from "@/lib/portfolio";
 
@@ -36,6 +36,17 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        {contact.linkedin && (
+          <a
+            className="header-social"
+            href={contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Anubhab Kundu on LinkedIn"
+          >
+            <Linkedin size={18} />
+          </a>
+        )}
         <Button asChild variant="outline" className="header-contact">
           <Link to="/contact">
             Let’s connect <ArrowUpRight />
@@ -75,9 +86,21 @@ export function Footer() {
         <span className="accent-dot" />
       </Link>
       <p>Learning with purpose. Leading with potential.</p>
-      <a className="footer-email" href={`mailto:${contact.email}`}>
-        {contact.email}
-      </a>
+      <div className="footer-links">
+        <a className="footer-email" href={`mailto:${contact.email}`}>
+          {contact.email}
+        </a>
+        {contact.linkedin && (
+          <a
+            className="footer-email"
+            href={contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Linkedin size={11} /> LinkedIn
+          </a>
+        )}
+      </div>
       <span>© {new Date().getFullYear()} Anubhab Kundu</span>
     </footer>
   );

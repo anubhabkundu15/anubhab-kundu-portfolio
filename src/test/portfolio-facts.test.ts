@@ -30,4 +30,7 @@ describe("Portfolio qualifications and experience", () => {
   it("publishes the email address the owner gave for recruiter contact", () => {
     expect(contact.email).toBe("anubhabkundu47@gmail.com");
   });
+  it("publishes the LinkedIn profile the owner gave", () => {
+    expect(contact.linkedin).toBe("https://www.linkedin.com/in/anubhab-kundu-ak47/");
+  });
 });

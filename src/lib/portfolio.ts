@@ -122,7 +122,7 @@ export const skills = [
 ];
 export const contact = {
   email: "anubhabkundu47@gmail.com",
-  linkedin: null as string | null,
+  linkedin: "https://www.linkedin.com/in/anubhab-kundu-ak47/",
   phone: null as string | null,
   location: null as string | null,
 };
