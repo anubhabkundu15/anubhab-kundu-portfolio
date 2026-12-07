@@ -1,4 +1,6 @@
+import compost from "@/assets/compost.asset.json";
 import operations from "@/assets/operations.asset.json";
+import perfume from "@/assets/perfume.asset.json";
 import tea from "@/assets/tea.asset.json";
 export const projects = [
   {
@@ -8,6 +10,7 @@ export const projects = [
     organization: "Uday Engineering Works · Howrah",
     type: "MBA live project",
     image: operations.url,
+    alt: "Illustrative steel manufacturing facility",
     description:
       "Following the flow from raw material procurement to production and finished goods.",
     overview:
@@ -25,6 +28,7 @@ export const projects = [
     organization: "Fulbari & Panbari villages",
     type: "Undergraduate live projects",
     image: tea.url,
+    alt: "Illustrative tea estate in West Bengal",
     description: "Understanding agricultural challenges through direct conversations with farmers.",
     overview:
       "Practical field research through an eight-week live project in Fulbari village and a five-week project with Jalpaiguri Krishi Vigyan Kendra in Panbari village. Working directly with farmers provided experience in gathering information, listening to stakeholders and understanding local agricultural challenges.",
@@ -41,6 +45,7 @@ export const projects = [
     organization: "ABC Company",
     type: "Undergraduate research paper",
     image: null,
+    alt: null,
     description:
       "An analysis of the sources of finance and financial structure of an eyewear retail company.",
     overview:
@@ -49,6 +54,42 @@ export const projects = [
       "Sources of business finance",
       "Financial structure and business funding",
       "Research synthesis and analytical thinking",
+    ],
+  },
+  {
+    slug: "exstasy-fragrances",
+    title: "Exstasy Fragrances: making premium scents accessible",
+    category: "Entrepreneurial venture",
+    organization: "EXSTASY Fragrances",
+    type: "Self-initiated business venture",
+    image: perfume.url,
+    alt: "Amber perfume bottle photographed on a dark stone surface",
+    description:
+      "A perfume brand delivering bold, luxurious and affordable fragrance experiences — perfumes, attars and travel sprays.",
+    overview:
+      "Founded and developed as an entrepreneurial venture, Exstasy Fragrances is a perfume brand focused on delivering bold, luxurious, and affordable fragrance experiences. Offering perfumes, attars, and travel sprays, the brand combines distinctive fragrance profiles with modern branding to make premium-inspired scents accessible to a wider audience. The project involved brand development, product sourcing, pricing, marketing, and sales management.",
+    focus: [
+      "Brand development, product sourcing and pricing",
+      "Marketing and sales management",
+      "Perfumes, attars and travel sprays as a product range",
+    ],
+  },
+  {
+    slug: "compost-sieving-machine",
+    title: "Automatic Compost Sieving Machine",
+    category: "Agricultural engineering",
+    organization: "Agricultural engineering project",
+    type: "Engineering project",
+    image: compost.url,
+    alt: "Multi-layer vibrating sieve machine separating compost into graded particle sizes",
+    description:
+      "Automated multi-layer sieving that reduces manual labour and improves compost processing efficiency.",
+    overview:
+      "Developed as an agricultural engineering project, the Automatic Compost Sieving Machine aims to reduce manual labour and improve the efficiency of compost processing through automated multi-layer sieving. The machine uses vibrating sieve screens to separate compost into different particle sizes, with an automatic tilting mechanism that removes unwanted residues every five minutes. The project focuses on improving productivity, ensuring uniform compost quality, and promoting practical agricultural mechanisation.",
+    focus: [
+      "Vibrating sieve screens separating compost by particle size",
+      "Automatic tilting mechanism removing residues every five minutes",
+      "Productivity, uniform compost quality and agricultural mechanisation",
     ],
   },
 ];

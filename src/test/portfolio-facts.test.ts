@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contact, education, experience } from "@/lib/portfolio";
+import { contact, education, experience, projects } from "@/lib/portfolio";
 import { socialLinks, whatsappDisplay } from "@/components/portfolio/social";
 
 describe("Portfolio qualifications and experience", () => {
@@ -50,6 +50,31 @@ describe("Portfolio qualifications and experience", () => {
     expect(socialLinks.map((social) => social.href)).toEqual(supplied);
     for (const social of socialLinks) {
       expect(social.href.startsWith("https://")).toBe(true);
+    }
+  });
+});
+
+describe("Added projects", () => {
+  it("lists the Exstasy Fragrances venture with its stated product range", () => {
+    const exstasy = projects.find((p) => p.slug === "exstasy-fragrances");
+    expect(exstasy?.category).toBe("Entrepreneurial venture");
+    expect(exstasy?.organization).toBe("EXSTASY Fragrances");
+    expect(exstasy?.overview).toContain("perfumes, attars, and travel sprays");
+    expect(exstasy?.overview).toContain("brand development, product sourcing, pricing, marketing, and sales management");
+    expect(exstasy?.image).toBeTruthy();
+  });
+  it("lists the Automatic Compost Sieving Machine with its stated mechanism", () => {
+    const compost = projects.find((p) => p.slug === "compost-sieving-machine");
+    expect(compost?.category).toBe("Agricultural engineering");
+    expect(compost?.overview).toContain("automated multi-layer sieving");
+    expect(compost?.overview).toContain("removes unwanted residues every five minutes");
+    expect(compost?.focus).toContain("Automatic tilting mechanism removing residues every five minutes");
+    expect(compost?.image).toBeTruthy();
+  });
+  it("gives every pictured project a caption so card and cover alt text stay accurate", () => {
+    for (const project of projects) {
+      if (project.image) expect(typeof project.alt).toBe("string");
+      else expect(project.alt).toBeNull();
     }
   });
 });

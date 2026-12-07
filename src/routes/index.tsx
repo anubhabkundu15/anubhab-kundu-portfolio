@@ -226,7 +226,7 @@ function Index() {
               <br />
               <span className="quiet">Thinking beyond the obvious.</span>
             </h2>
-            <p>Academic research and live projects connecting classroom learning with operations, finance and community challenges.</p>
+            <p>Academic research, live projects and self-initiated ventures connecting classroom learning with operations, finance, engineering and enterprise.</p>
           </div>
           <ProjectCards />
         </div>

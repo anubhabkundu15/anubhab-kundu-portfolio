@@ -13,3 +13,4 @@
 - [ ] Add phone and location — awaiting owner details.
 - [ ] Turn on owner email notifications — needs a verified email domain.
 - [x] Make the owner’s displayed name uppercase and portfolio text bolder and larger.
+- [x] Add the Exstasy Fragrances and Automatic Compost Sieving Machine projects.

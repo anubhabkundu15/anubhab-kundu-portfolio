@@ -37,11 +37,7 @@ export function ProjectCards({ limit }: { limit?: number }) {
             {p.image ? (
               <img
                 src={p.image}
-                alt={
-                  p.slug === "operational-management"
-                    ? "Illustrative steel manufacturing facility"
-                    : "Illustrative tea estate in West Bengal"
-                }
+                alt={p.alt ?? "Illustrative project image"}
                 loading="lazy"
               />
             ) : (

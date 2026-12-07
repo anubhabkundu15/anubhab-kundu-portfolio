@@ -33,7 +33,7 @@ function Project() {
           <img
             className="project-detail-cover"
             src={p.image}
-            alt="Illustrative photograph representing the project’s industry"
+            alt={p.alt ?? "Illustrative photograph representing the project’s industry"}
           />
         )}
         <div className="project-detail-body">
