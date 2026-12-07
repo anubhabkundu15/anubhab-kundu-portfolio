@@ -192,6 +192,8 @@ section[id] {
 }
 body {
   font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
 }
@@ -227,11 +229,11 @@ textarea {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
 }
 .brand-symbol {
-  font-size: 32px;
+  font-size: 35px;
   line-height: 1;
   font-weight: 800;
   position: relative;
@@ -249,8 +251,8 @@ textarea {
 }
 .brand-caption {
   display: block;
-  font-size: 8px;
-  font-weight: 500;
+  font-size: 10px;
+  font-weight: 700;
   margin-top: 5px;
   letter-spacing: 1.25px;
   color: var(--muted-foreground);
@@ -261,7 +263,7 @@ textarea {
   align-items: center;
 }
 .nav-link {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted-foreground);
   transition: color 0.2s;
   position: relative;
@@ -283,7 +285,7 @@ textarea {
 }
 .header-contact {
   height: 42px;
-  font-size: 12px;
+  font-size: 14px;
   border-radius: 5px;
   box-shadow: none;
   padding-inline: 18px;
@@ -319,7 +321,7 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1.7px;
 }
@@ -345,7 +347,7 @@ textarea {
   padding-block: 60px 44px;
 }
 .hero-greeting {
-  font-size: 13px;
+  font-size: 15px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -355,9 +357,10 @@ textarea {
   width: 16px;
 }
 .hero-name {
-  font-size: 104px;
+  text-transform: uppercase;
+  font-size: 114px;
   line-height: 1.03;
-  font-weight: 500;
+  font-weight: 700;
   position: relative;
   z-index: 2;
 }
@@ -379,7 +382,7 @@ textarea {
   position: absolute;
   right: 28px;
   top: 22px;
-  font-size: 290px;
+  font-size: 319px;
   font-weight: 700;
   line-height: 1;
   color: var(--quiet);
@@ -399,7 +402,7 @@ textarea {
   justify-content: center;
   transform: rotate(-12deg);
   background: var(--hero);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
   text-align: center;
   text-transform: uppercase;
@@ -412,24 +415,24 @@ textarea {
   align-items: start;
 }
 .hero-headline {
-  font-size: 30px;
+  font-size: 33px;
   line-height: 1.45;
-  font-weight: 500;
+  font-weight: 700;
   max-width: 510px;
 }
 .hero-headline span {
   color: var(--muted-foreground);
 }
 .hero-summary {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.85;
   color: var(--muted-foreground);
   max-width: 400px;
 }
 .hero-subtitle {
   color: var(--foreground);
-  font-weight: 600;
-  font-size: 11px;
+  font-weight: 700;
+  font-size: 13px;
   margin-bottom: 10px;
 }
 .hero-actions {
@@ -441,7 +444,7 @@ textarea {
 }
 .hero-actions > * {
   height: 42px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .hero-footer {
   border-top: 1px solid var(--border);
@@ -450,7 +453,7 @@ textarea {
   justify-content: space-between;
   margin-top: 38px;
   padding-top: 20px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted-foreground);
   text-transform: uppercase;
   letter-spacing: 1.2px;
@@ -471,12 +474,12 @@ textarea {
   gap: 22px;
 }
 .interest-label {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted-foreground);
   line-height: 1.7;
 }
 .company-name {
-  font-size: 23px;
+  font-size: 25px;
   font-weight: 700;
   color: var(--muted-foreground);
 }
@@ -487,7 +490,7 @@ textarea {
   padding-block: 84px;
 }
 .section-kicker {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted-foreground);
   text-transform: uppercase;
   letter-spacing: 1.7px;
@@ -503,9 +506,9 @@ textarea {
   background: var(--foreground);
 }
 .section-heading {
-  font-size: 42px;
+  font-size: 46px;
   line-height: 1.22;
-  font-weight: 500;
+  font-weight: 700;
   max-width: 690px;
 }
 .section-heading .quiet {
@@ -519,13 +522,13 @@ textarea {
   margin-bottom: 34px;
 }
 .section-heading-row > p {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
   max-width: 300px;
   color: var(--muted-foreground);
 }
 .text-link {
-  font-size: 12px;
+  font-size: 14px;
   display: inline-flex;
   gap: 12px;
   align-items: center;
@@ -539,7 +542,7 @@ textarea {
   gap: 70px;
 }
 .about-copy {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
   color: var(--muted-foreground);
 }
@@ -558,13 +561,13 @@ textarea {
   border-top: 1px solid var(--border);
 }
 .stat-line strong {
-  font-size: 29px;
+  font-size: 32px;
   color: var(--foreground);
-  font-weight: 500;
+  font-weight: 700;
 }
 .stat-line span {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
 }
 .project-section {
   background: var(--muted);
@@ -611,18 +614,18 @@ textarea {
   display: flex;
   justify-content: space-between;
   margin-block: 19px 10px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted-foreground);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 .project-title {
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 700;
   margin-bottom: 7px;
 }
 .project-description {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
   color: var(--muted-foreground);
 }
@@ -636,14 +639,14 @@ textarea {
   color: var(--panel-foreground);
 }
 .finance-art span {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: var(--panel-accent);
 }
 .finance-art strong {
-  font-size: 32px;
-  font-weight: 500;
+  font-size: 35px;
+  font-weight: 700;
   margin-block: 20px;
 }
 .finance-art svg {
@@ -667,12 +670,12 @@ textarea {
   stroke-width: 1.4;
 }
 .capability h3 {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   margin-bottom: 12px;
 }
 .capability p {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
   max-width: 290px;
   color: var(--muted-foreground);
@@ -696,12 +699,12 @@ textarea {
   background: var(--panel-accent);
 }
 .connect-band h2 {
-  font-size: 43px;
-  font-weight: 500;
+  font-size: 47px;
+  font-weight: 700;
   line-height: 1.25;
 }
 .connect-band p {
-  font-size: 12px;
+  font-size: 14px;
   opacity: 0.78;
   margin-top: 15px;
   max-width: 490px;
@@ -713,14 +716,14 @@ textarea {
   align-items: center;
   gap: 22px;
   padding-block: 30px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted-foreground);
 }
 .footer-email {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted-foreground);
   text-decoration: none;
   border-bottom: 1px solid var(--border);
@@ -748,8 +751,8 @@ textarea {
   color: var(--foreground);
 }
 .footer-name {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   display: flex;
   gap: 6px;
   align-items: center;
@@ -760,16 +763,16 @@ textarea {
   border-bottom: 1px solid var(--border);
 }
 .page-intro h1 {
-  font-size: 60px;
+  font-size: 66px;
   line-height: 1.15;
-  font-weight: 500;
+  font-weight: 700;
   max-width: 850px;
 }
 .page-intro p {
   color: var(--muted-foreground);
   max-width: 580px;
   line-height: 1.9;
-  font-size: 14px;
+  font-size: 16px;
   margin-top: 22px;
 }
 .timeline-row {
@@ -780,20 +783,20 @@ textarea {
   padding-block: 28px;
 }
 .timeline-date {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .timeline-row h3 {
-  font-size: 19px;
-  font-weight: 500;
+  font-size: 21px;
+  font-weight: 700;
 }
 .timeline-row .place {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .timeline-row p {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted-foreground);
   line-height: 1.8;
   margin-top: 14px;
@@ -810,9 +813,9 @@ textarea {
   padding-top: 20px;
 }
 .skill-group h3 {
-  font-size: 16px;
+  font-size: 18px;
   margin-bottom: 16px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .skill-tags {
   display: flex;
@@ -822,7 +825,7 @@ textarea {
 .skill-tags span {
   background: var(--muted);
   padding: 8px 12px;
-  font-size: 11px;
+  font-size: 13px;
   border-radius: 4px;
 }
 .contact-layout {
@@ -836,14 +839,14 @@ textarea {
 }
 .contact-detail label {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--muted-foreground);
   letter-spacing: 1px;
   margin-bottom: 10px;
 }
 .contact-detail p {
-  font-size: 14px;
+  font-size: 16px;
 }
 .contact-form {
   display: grid;
@@ -851,7 +854,7 @@ textarea {
 }
 .contact-form label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   margin-bottom: 9px;
 }
 .contact-form input,
@@ -861,7 +864,7 @@ textarea {
   border: 1px solid var(--input);
   border-radius: 4px;
   padding: 13px 14px;
-  font-size: 13px;
+  font-size: 15px;
   outline: none;
 }
 .contact-form input:focus,
@@ -875,7 +878,7 @@ textarea {
 }
 .form-status {
   color: var(--muted-foreground);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
 }
 .project-detail-cover {
@@ -891,14 +894,14 @@ textarea {
   margin-top: 45px;
 }
 .project-detail-body h2 {
-  font-size: 25px;
-  font-weight: 500;
+  font-size: 28px;
+  font-weight: 700;
   margin-bottom: 17px;
 }
 .project-detail-body p,
 .project-detail-body li {
   color: var(--muted-foreground);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.9;
 }
 .project-detail-body ul {
@@ -935,10 +938,10 @@ textarea {
     gap: 22px;
   }
   .hero-name {
-    font-size: 88px;
+    font-size: 97px;
   }
   .hero-monogram {
-    font-size: 230px;
+    font-size: 253px;
     right: 0;
     top: 50px;
   }
@@ -949,7 +952,7 @@ textarea {
     gap: 40px;
   }
   .hero-headline {
-    font-size: 26px;
+    font-size: 29px;
   }
   .about-preview {
     gap: 40px;
@@ -970,11 +973,11 @@ textarea {
     gap: 15px;
   }
   .wordmark {
-    font-size: 13px;
+    font-size: 15px;
     gap: 9px;
   }
   .brand-caption {
-    font-size: 7px;
+    font-size: 9px;
     letter-spacing: 0.7px;
   }
   .desktop-nav,
@@ -989,7 +992,7 @@ textarea {
     padding-block: 28px 24px;
   }
   .hero-topline {
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: 0.7px;
     gap: 16px;
   }
@@ -997,10 +1000,10 @@ textarea {
     padding-block: 45px 40px;
   }
   .hero-greeting {
-    font-size: 11px;
+    font-size: 13px;
   }
   .hero-name {
-    font-size: 64px;
+    font-size: 70px;
   }
   .hero-name .surname {
     padding-left: 45px;
@@ -1010,7 +1013,7 @@ textarea {
     height: 10px;
   }
   .hero-monogram {
-    font-size: 155px;
+    font-size: 170px;
     top: 82px;
     right: -10px;
     opacity: 0.28;
@@ -1023,27 +1026,27 @@ textarea {
     gap: 22px;
   }
   .hero-headline {
-    font-size: 26px;
+    font-size: 29px;
     max-width: 360px;
   }
   .hero-summary {
     max-width: 100%;
-    font-size: 11px;
+    font-size: 13px;
   }
   .hero-subtitle {
-    font-size: 10px;
+    font-size: 12px;
   }
   .hero-actions {
     gap: 8px;
     margin-top: 20px;
   }
   .hero-actions > * {
-    font-size: 10px;
+    font-size: 12px;
     padding-inline: 12px;
   }
   .hero-footer {
     margin-top: 28px;
-    font-size: 7px;
+    font-size: 9px;
     gap: 12px;
     letter-spacing: 0.6px;
   }
@@ -1058,19 +1061,19 @@ textarea {
   .interest-label {
     width: 100%;
     text-align: center;
-    font-size: 8px;
+    font-size: 10px;
   }
   .interest-label br {
     display: none;
   }
   .company-name {
-    font-size: 18px;
+    font-size: 20px;
   }
   .section {
     padding-block: 52px;
   }
   .section-heading {
-    font-size: 33px;
+    font-size: 36px;
   }
   .section-heading-row {
     align-items: start;
@@ -1082,7 +1085,7 @@ textarea {
     gap: 26px;
   }
   .about-copy {
-    font-size: 13px;
+    font-size: 15px;
   }
   .project-grid {
     grid-template-columns: 1fr;
@@ -1093,7 +1096,7 @@ textarea {
     aspect-ratio: 1.55;
   }
   .project-title {
-    font-size: 18px;
+    font-size: 20px;
   }
   .capabilities-grid {
     grid-template-columns: 1fr 1fr;
@@ -1103,10 +1106,10 @@ textarea {
     padding-right: 8px;
   }
   .capability h3 {
-    font-size: 13px;
+    font-size: 15px;
   }
   .capability p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .connect-inner {
     flex-direction: column;
@@ -1116,7 +1119,7 @@ textarea {
     padding-block: 44px;
   }
   .connect-band h2 {
-    font-size: 34px;
+    font-size: 37px;
   }
   .site-footer {
     flex-wrap: wrap;
@@ -1135,17 +1138,17 @@ textarea {
     padding-block: 45px 38px;
   }
   .page-intro h1 {
-    font-size: 42px;
+    font-size: 46px;
   }
   .page-intro p {
-    font-size: 13px;
+    font-size: 15px;
   }
   .timeline-row {
     grid-template-columns: 1fr;
     gap: 13px;
   }
   .timeline-row h3 {
-    font-size: 17px;
+    font-size: 19px;
   }
   .skill-grid {
     grid-template-columns: 1fr;
@@ -1162,16 +1165,16 @@ textarea {
 }
 @media (max-width: 360px) {
   .hero-name {
-    font-size: 54px;
+    font-size: 59px;
   }
   .hero-topline {
-    font-size: 7px;
+    font-size: 9px;
   }
   .hero-headline {
-    font-size: 24px;
+    font-size: 26px;
   }
   .company-name {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1257,4 +1260,46 @@ body,
 .header-social,
 .theme-toggle {
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Portfolio typography: bold copy, heavier display text, and readable wrapping. */
+body :where(h1, h2, h3, strong) { font-weight: 800; }
+.hero-name { font-weight: 800; }
+.page-intro h1 { overflow-wrap: anywhere; }
+.contact-form, .contact-layout > div { min-width: 0; }
+body :where(button, input, textarea, select) { font-weight: 700; }
+.wordmark > span:last-child, .footer-name { text-transform: uppercase; }
+.site-footer, .footer-links { flex-wrap: wrap; }
+.header-inner { gap: 18px; }
+.desktop-nav { gap: 24px; }
+.about-preview, .hero-bottom, .contact-layout, .project-detail-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.text-link { white-space: normal; overflow-wrap: anywhere; }
+.text-link svg { flex-shrink: 0; }
+.hero-portrait { right: 20px; }
+.hero-stamp { right: 0; bottom: 18px; }
+@media (max-width: 1000px) {
+  .desktop-nav, .header-contact { display: none; }
+  .mobile-menu { display: inline-flex; }
+  .hero-portrait { right: 0; }
+}
+@media (max-width: 700px) {
+  .hero-portrait { right: auto; }
+  .about-preview, .hero-bottom, .contact-layout, .project-detail-body { grid-template-columns: minmax(0, 1fr); }
+  .hero-footer { flex-wrap: wrap; }
+}
+@media (max-width: 440px) {
+  .hero-name { font-size: 56px; }
+  .hero-name .surname { padding-left: 30px; }
+  .header-inner { gap: 8px; }
+  .brand-symbol { display: none; }
+  .wordmark { font-size: 13px; min-width: 0; }
+  .brand-caption { font-size: 8px; letter-spacing: 0; }
+  .header-socials { gap: 8px; flex-shrink: 0; }
+  .mobile-menu { width: 32px; flex-shrink: 0; }
+  .header-socials .theme-toggle { width: 24px; }
+}
+@media (max-width: 360px) {
+  .hero-name { font-size: 48px; }
+  .wordmark { font-size: 12px; }
+  .header-socials { gap: 6px; }
 }

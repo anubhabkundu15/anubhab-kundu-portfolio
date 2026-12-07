@@ -12,3 +12,4 @@
 - [x] Add a dark/light mode switch that remembers the choice.
 - [ ] Add phone and location — awaiting owner details.
 - [ ] Turn on owner email notifications — needs a verified email domain.
+- [x] Make the owner’s displayed name uppercase and portfolio text bolder and larger.
