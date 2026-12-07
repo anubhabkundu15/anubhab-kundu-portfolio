@@ -1,11 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChartNoAxesCombined, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import cv from "@/assets/anubhab_cv.pdf.asset.json";
 import { projects } from "@/lib/portfolio";
 export function CvButton() {
   return (
-    <Button variant="outline" disabled title="Awaiting Anubhab’s PDF CV">
-      <Download /> Download CV
+    <Button variant="outline" asChild>
+      <a href={cv.url} download="ANUBHAB_KUNDU_CV.pdf" target="_blank" rel="noopener noreferrer">
+        <Download /> Download CV
+      </a>
     </Button>
   );
 }

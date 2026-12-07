@@ -5,7 +5,7 @@
 - [x] Add the owner's portrait.
 - [x] Add the professional email address and make it clickable.
 - [x] Store contact-form messages in the database.
-- [ ] Add the PDF CV — awaiting upload.
+- [x] Add the uploaded PDF CV and activate the Download CV buttons.
 - [x] Add the LinkedIn profile link.
 - [x] Add the Instagram profile link.
 - [x] Add the WhatsApp link.
