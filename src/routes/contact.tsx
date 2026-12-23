@@ -35,11 +35,14 @@ function Contact() {
     };
 
     try {
-      const response = await fetch("/api/public/contact", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const response = await fetch(
+        `${import.meta.env["VITE_CONTACT_ORIGIN"] ?? ""}/api/public/contact`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+      );
       const body = (await response.json().catch(() => ({}))) as { error?: unknown };
       if (!response.ok) {
         setStatus(

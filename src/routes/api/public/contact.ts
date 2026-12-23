@@ -14,19 +14,47 @@ const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name is too long"),
   email: emailSchema,
   organization: z.string().trim().max(150, "Organization is too long").optional(),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Message is too short")
-    .max(5000, "Message is too long"),
+  message: z.string().trim().min(10, "Message is too short").max(5000, "Message is too long"),
   // Honeypot: real visitors never fill this in, so a bot that does is dropped.
   website: z.string().max(0).optional(),
 });
 
+// The GitHub Pages copy of the portfolio (https://<owner>.github.io) posts here from another
+// origin, so browsers need these CORS headers; no other site is allowed.
+const allowedOrigin = /^https:\/\/[a-z0-9-]+\.github\.io$/i;
+
+function corsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get("origin") ?? "";
+  if (!allowedOrigin.test(origin)) return {};
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "access-control-max-age": "86400",
+    vary: "origin",
+  };
+}
+
+function withCors(request: Request, response: Response): Response {
+  for (const [key, value] of Object.entries(corsHeaders(request))) {
+    response.headers.set(key, value);
+  }
+  return response;
+}
+
 export const Route = createFileRoute("/api/public/contact")({
   server: {
     handlers: {
-      POST: async ({ request }) => {
+      OPTIONS: ({ request }) => new Response(null, { status: 204, headers: corsHeaders(request) }),
+      POST: async ({ request }) => withCors(request, await handleContact(request)),
+    },
+  },
+});
+
+async function handleContact(request: Request): Promise<Response> {
+  {
+    {
+      {
         let raw: unknown;
         try {
           raw = await request.json();
@@ -65,7 +93,7 @@ export const Route = createFileRoute("/api/public/contact")({
         }
 
         return Response.json({ ok: true }, { status: 201 });
-      },
-    },
-  },
-});
+      }
+    }
+  }
+}
